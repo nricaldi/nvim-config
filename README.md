@@ -11,17 +11,17 @@ Personal Neovim config built around lazy.nvim, LSP, and Telescope.
 - tokyo dark theme (tokyodark.nvim)
 
 ## Requirements
-- Neovim 0.9+ (0.10+ recommended)
+- Neovim 0.11+ (required by `nvim-treesitter` `main` branch)
 - git (lazy.nvim bootstrap)
 - make (to build telescope-fzf-native)
 - ripgrep (for `Telescope live_grep`)
+- Node.js / npm (for Mason to install `ts_ls`, `cssls`, and `pyright`)
+- tree-sitter-cli (for `nvim-treesitter` to compile parsers)
 - A Nerd Font (for icons in statusline and UI)
 
 ## Install
 ```sh
-brew install neovim
-
-brew install ripgrep
+brew install neovim ripgrep node tree-sitter-cli
 
 git clone https://github.com/nricaldi/nvim-config.git ~/.config/nvim
 ```
@@ -96,3 +96,5 @@ Mason installs: lua_ls, ts_ls, pyright, cssls.
 - If Telescope live grep fails, make sure `rg` is on your PATH.
 - If icons look wrong, install a Nerd Font and set it in your terminal.
 - If `telescope-fzf-native` fails to build, verify `make` is installed.
+- If Mason fails to install `ts_ls`, `cssls`, or `pyright`, make sure `node` / `npm` is installed and on your PATH.
+- If Treesitter parsers fail to compile or keep re-downloading on startup, install `tree-sitter-cli` (Homebrew's `tree-sitter` formula only installs the C library, not the CLI) and verify with `:checkhealth nvim-treesitter`.
